@@ -1,0 +1,314 @@
+{
+  "schema_version": "0.1.0",
+  "updated": "2026-06-02",
+  "source": "rui4399/Rui split draft",
+  "repository_theme": "Rui Agent Ops Runbooks",
+  "skills": [
+    {
+      "name": "codex-config-drift-recovery",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/codex-config-drift-recovery",
+      "summary": "Recover local Codex configuration drift without damaging provider, MCP, memory, or sandbox blocks.",
+      "triggers": [
+        "codex config drift",
+        "rewritten config",
+        "provider missing"
+      ],
+      "tools": [
+        "filesystem",
+        "powershell",
+        "diff"
+      ],
+      "domain": "codex",
+      "difficulty": "high",
+      "tags": [
+        "config",
+        "codex",
+        "recovery"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "codex-desktop-runtime-maintenance",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/codex-desktop-runtime-maintenance",
+      "summary": "Maintain desktop runtime layers across CLI, sandbox, databases, proxy, and UI surfaces.",
+      "triggers": [
+        "codex desktop broken",
+        "tool missing",
+        "runtime repair"
+      ],
+      "tools": [
+        "filesystem",
+        "powershell",
+        "sqlite",
+        "provider-probe"
+      ],
+      "domain": "codex",
+      "difficulty": "advanced",
+      "tags": [
+        "desktop",
+        "runtime",
+        "maintenance"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "windows-agent-interop-health",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/windows-agent-interop-health",
+      "summary": "Diagnose Windows, WSL, and local agent boundary failures with executable health checks.",
+      "triggers": [
+        "windows wsl interop",
+        "agent boundary",
+        "wsl false negative"
+      ],
+      "tools": [
+        "powershell",
+        "wsl",
+        "process-list",
+        "ports"
+      ],
+      "domain": "interop",
+      "difficulty": "high",
+      "tags": [
+        "windows",
+        "wsl",
+        "health"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "windows-ai-devtool-repair",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/windows-ai-devtool-repair",
+      "summary": "Repair Windows AI development toolchains when Python, Node, PowerShell, WSL, or local proxies drift.",
+      "triggers": [
+        "windows devtool broken",
+        "python node repair",
+        "local proxy broken"
+      ],
+      "tools": [
+        "powershell",
+        "python",
+        "node",
+        "wsl"
+      ],
+      "domain": "toolchains",
+      "difficulty": "high",
+      "tags": [
+        "windows",
+        "toolchain",
+        "repair"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "windows-shell-encoding-hygiene",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/windows-shell-encoding-hygiene",
+      "summary": "Separate real command failures from PowerShell, Python, pytest, and UTF-8 or GBK environment noise.",
+      "triggers": [
+        "encoding error",
+        "powershell utf8",
+        "gbk noise"
+      ],
+      "tools": [
+        "powershell",
+        "python",
+        "pytest"
+      ],
+      "domain": "toolchains",
+      "difficulty": "medium",
+      "tags": [
+        "encoding",
+        "powershell",
+        "windows"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "cross-runtime-path-resolution",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/cross-runtime-path-resolution",
+      "summary": "Resolve executable and filesystem paths across Windows, WSL, Node, Python, PowerShell, desktop apps, and bridges.",
+      "triggers": [
+        "path mismatch",
+        "windows wsl path",
+        "executable not found"
+      ],
+      "tools": [
+        "powershell",
+        "wsl",
+        "node",
+        "python"
+      ],
+      "domain": "interop",
+      "difficulty": "medium",
+      "tags": [
+        "paths",
+        "windows",
+        "wsl"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "hermes-gateway-recovery",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/hermes-gateway-recovery",
+      "summary": "Recover Hermes-style WSL gateways, bot connectors, fallback providers, proxy bridges, and stale sessions.",
+      "triggers": [
+        "hermes gateway",
+        "wsl gateway",
+        "empty gateway response"
+      ],
+      "tools": [
+        "wsl",
+        "powershell",
+        "logs",
+        "provider-probe"
+      ],
+      "domain": "interop",
+      "difficulty": "advanced",
+      "tags": [
+        "hermes",
+        "wsl",
+        "gateway"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "bridge-endpoint-liveness-triage",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/bridge-endpoint-liveness-triage",
+      "summary": "Diagnose bridge endpoints that look healthy while queues, logs, or sessions stop moving.",
+      "triggers": [
+        "bridge stuck",
+        "endpoint idle",
+        "queue not moving"
+      ],
+      "tools": [
+        "filesystem",
+        "powershell",
+        "node"
+      ],
+      "domain": "local-ops",
+      "difficulty": "high",
+      "tags": [
+        "bridge",
+        "liveness",
+        "diagnostics"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "evidence-first-local-ops",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/evidence-first-local-ops",
+      "summary": "Debug local systems by ranking logs, process state, probes, config, UI status, and prior assumptions as evidence.",
+      "triggers": [
+        "debug local system",
+        "evidence first",
+        "false positive health"
+      ],
+      "tools": [
+        "logs",
+        "filesystem",
+        "process-list",
+        "ports"
+      ],
+      "domain": "methodology",
+      "difficulty": "medium",
+      "tags": [
+        "debugging",
+        "evidence",
+        "operations"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "provider-response-shape-probing",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/provider-response-shape-probing",
+      "summary": "Classify provider health by usable JSON and output shape instead of status codes, labels, or generic probes.",
+      "triggers": [
+        "provider health",
+        "html response",
+        "response shape"
+      ],
+      "tools": [
+        "http",
+        "json",
+        "logs"
+      ],
+      "domain": "providers",
+      "difficulty": "medium",
+      "tags": [
+        "providers",
+        "json",
+        "health"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "local-model-routing-evaluation",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/local-model-routing-evaluation",
+      "summary": "Evaluate local router models by task-shaped probes, output shape, fallback behavior, and failure category.",
+      "triggers": [
+        "model routing",
+        "provider evaluation",
+        "fallback model"
+      ],
+      "tools": [
+        "provider-probe",
+        "json",
+        "logs"
+      ],
+      "domain": "model-routing",
+      "difficulty": "high",
+      "tags": [
+        "models",
+        "routing",
+        "evals"
+      ],
+      "status": "stable"
+    },
+    {
+      "name": "mcp-oauth-session-freshness",
+      "version": "0.1.0",
+      "author": "Rui Workbench",
+      "path": "skills/mcp-oauth-session-freshness",
+      "summary": "Handle OAuth-backed MCP tools when CLI login succeeds but the active desktop session still has stale auth.",
+      "triggers": [
+        "mcp auth required",
+        "oauth stale",
+        "desktop session auth"
+      ],
+      "tools": [
+        "mcp",
+        "filesystem",
+        "browser"
+      ],
+      "domain": "mcp",
+      "difficulty": "medium",
+      "tags": [
+        "oauth",
+        "mcp",
+        "session"
+      ],
+      "status": "stable"
+    }
+  ]
+}
